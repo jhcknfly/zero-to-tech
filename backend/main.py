@@ -12,7 +12,7 @@ from fastapi import Request, Response
 import os
 from dotenv import load_dotenv
 load_dotenv()
-ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS").split(",")
+ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "").split(",")
 app = FastAPI()
 init_db()  # ← 新增：初始化数据库
 app.add_middleware(
