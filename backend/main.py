@@ -9,12 +9,15 @@ from datetime import datetime, timezone
 from storage import init_db, save_record, get_history      # ← 新增：跟存储层打交道，只经过这一行
 import uuid
 from fastapi import Request, Response
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
+ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS").split(",")
 app = FastAPI()
 init_db()  # ← 新增：初始化数据库
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=ALLOW_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_credentials=True,          # ← 新增：允许跨源请求带上 cookie
 )
